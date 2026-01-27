@@ -1,0 +1,19 @@
+# Introduction
+
+Greenery is an opinionated NixOS repository owned by MeeSumee and licensed under the MIT License. Greenery serves its functionality for several devices distinctively classed either as Server or Client. A Server operating with the Greenery flake is headless, automated, and serves a purpose, whether its service hosting or internet forwarding/DNS proxy. A Client operating with the Greenery flake is either headless based on WSL or a feature-rich GUI experience with programs tailored for my day-to-day activities. Clients operate with minimal locally stored files and rely on servers for their activities. Due to my repository changing frequently based on device structure as well as hardware upgrades, devices and its purpose are not mentioned in the Wiki. Rather, it is referenced in the README of the repository.
+
+## Zero trust policy
+
+Greenery operates under a zero-trust policy via Tailscale. Tailscale is currently implemented due to the internet being operated under a CG-NAT.
+
+All Services defined by MeeSumee consist of a username and a password and is defined as an age encrypted secret. In addition, firewall rules restrict access to only the Tailscale interface and the final barrier being the Tailscale grants policy which is currently private.
+
+## "Chromebook"-like Clients
+
+Greenery operates with clients without permanent locally-stored files. These files must be cloned to the server and consist of routine backups. With the means of a fully-declarative system, the client requires minimal setup with a nixos-rebuild based on the Greenery repository.
+
+## Trusted Server
+
+Greenery assumes one device is trusted and it MUST be a server. The server assumes the name of "greenery" and must withstand several security protocols, preventing remote data breaches as well as physical tampering. This however, trades enhanced security with convenience. This decision was made by MeeSumee at the making of this repository and may be subject to change.
+
+Due to the server being trusted, backups are essential and follows a 3-2-1 policy of three copies stored on two different media, with one copy stored offsite. Currently the offsite backup is counter-intuitive and manual, requiring the use of a work laptop to back data into an external hard drive.
