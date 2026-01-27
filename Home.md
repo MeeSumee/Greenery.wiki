@@ -23,3 +23,10 @@ Due to the server being trusted, backups are essential and follows a 3-2-1 polic
 MeeSumee assumes in any day, a disaster is imminent, with the worst-case scenario being a fire destroying every machine he owns. Despite using a VPS for geolocation, it does not constitute as a trusted device, meaning an offsite backup must be utilized to restore any personal files. The benefit of nixos is the ability to git clone the Greenery repository in order to mostly restore a system, with the only modification being ```hardware-configuration.nix```.
 
 In the worst-case scenario, a new trusted device must be selected to restore the pre-existing ssh key. This allows the reuse of pre-existing secrets. However, a new ssh key can be generated and secrets can be recreated individually, which is more optimal in a security standpoint.
+
+# Flaws
+
+Despite the disaster recovery plans as well as zero trust policy. There are numerous flaws that MeeSumee is yet to solve.
+- The dependency of Tailscale as a platform for zero-trust. In the event of Tailscale disappearing, the network model must be redefined. 
+- The assumption that GitHub remains the repository of choice which is a question Microslop will answer soon...
+- The existence of a trusted device that can be exploited by a knowledgeable user.
