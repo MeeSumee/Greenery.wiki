@@ -17,3 +17,9 @@ Greenery operates with clients without permanent locally-stored files. These fil
 Greenery assumes one device is trusted and it MUST be a server. The server assumes the name of "greenery" and must withstand several security protocols, preventing remote data breaches as well as physical tampering. This however, trades enhanced security with convenience. This decision was made by MeeSumee at the making of this repository and may be subject to change.
 
 Due to the server being trusted, backups are essential and follows a 3-2-1 policy of three copies stored on two different media, with one copy stored offsite. Currently the offsite backup is counter-intuitive and manual, requiring the use of a work laptop to back data into an external hard drive.
+
+# Disaster Scenario
+
+MeeSumee assumes in any day, a disaster is imminent, with the worst-case scenario being a fire destroying every machine he owns. Despite using a VPS for geolocation, it does not constitute as a trusted device, meaning an offsite backup must be utilized to restore any personal files. The benefit of nixos is the ability to git clone the Greenery repository in order to mostly restore a system, with the only modification being ```hardware-configuration.nix```.
+
+In the worst-case scenario, a new trusted device must be selected to restore the pre-existing ssh key. This allows the reuse of pre-existing secrets. However, a new ssh key can be generated and secrets can be recreated individually, which is more optimal in a security standpoint.
