@@ -336,6 +336,7 @@ You may also add the ssh key to the trusted device if the device is intended to 
 ```bash
 cd ~/green
 git config user.name "Your Remote Name"
+git config user.email "Your Remote Email"
 
 # Add the ssh key to your GitHub account and set
 git remote add greenery "your GitHub ssh access"
