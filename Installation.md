@@ -298,3 +298,20 @@ sudo borg extract /mnt/repo::prarie-{whatever date} /run/media/sumee/emerald
 Once completed, the system is ready for additional modules, ssh, and tinkering if necessary.
 
 Alternatively you may also disregard all of the previous steps and actually start from scratch by redefining your NixOS config from the ground-up. This however costs more time compared to the above procedure.
+
+# Bonus: Setting up a new GrapheneOS device
+If the system is shipped with stock android, never turn on and immediately nuke it for [GrapheneOS](https://grapheneos.org/install/clihttps://grapheneos.org/install/cli)
+
+Setup GrapheneOS with fingerprint, etc. BUT DO NOT SELECT BACKUP YET!
+
+Install GMSCompat with GPlay & suffer by installing Tailscale (or install tailscale directly from GitHub & suffer later)
+
+Connect to Tailnet & ensure you can access Davis Calendar service.
+
+Open Settings -> System -> Backup
+
+Set WebDAV location to davis.onca-ph.ts.net/dav/public & hit restore backup.
+
+If it fails (pretty likely), then copy over the database stored on the server and connect directly using external media and see if it works.
+
+Worst case you need to setup all apps from scratch, not that its bad, just time consuming.
