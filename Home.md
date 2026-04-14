@@ -6,7 +6,7 @@ Greenery is an opinionated NixOS repository owned by MeeSumee and licensed under
 
 Greenery operates under a zero-trust policy via Tailscale. Tailscale is currently implemented due to the internet being operated under a CG-NAT.
 
-All Services defined by MeeSumee consist of a username and a password and is defined as an age encrypted secret. In addition, firewall rules restrict access to only the Tailscale interface and the final barrier being the Tailscale grants policy which is currently private.
+All Services defined by MeeSumee consist of a username and a password and is defined as an age encrypted secret. In addition, firewall rules restrict access to only the Tailscale interface and the final barrier being the Tailscale grants policy.
 
 ## "Chromebook"-like Clients
 
