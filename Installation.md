@@ -7,14 +7,48 @@ This guide is intended for MeeSumee himself rather than an external user. The pr
 Ensure the BIOS does not have secure boot enabled as NixOS doesn't sign keys (can be enabled later with Lanzaboote)
 Install [nixos](https://nixos.org/download/). (Headless is RECOMMENDED to save disk space and clean up unused config files)
 
-During installation, the user is ideally @wheel with the name sumee for simplicity. 
+Note that you can also use [nixos-infect](https://github.com/elitak/nixos-infect) for VPS instances.
+
+It is also recommended to setup SSH and remotely manage and deploy the system.
+
+For VPS instances via nixos-infect follow the guide carefully and perform some trial and error till NixOS is successfully installed. (Don't worry, you can always reset instance as most cloud providers charge based on minutes turned on/monthly subscription)
+
+For any other machine that is being setup by you or someone you trust, you/they need to setup SSH and depending on location, might also have to setup a VPN to authenticate an SSH connection.
+
+Perform the following commands on your new system with physical access
+```bash
+nix-shell -p openssh --command "ssh-keygen -t ed25519 -C `Funny Comment Here`"
+cd /etc/nixos
+nano configuration.nix
+```
+Add the following lines depending on the situation (skip for VPS instances)
+```nix
+  services.openssh.enable = true; # Already included with nixos-infect systems
+  services.tailscale.enable = true; # Tailscale VPN incase system cannot be accessed via LAN (can use another VPN system like WireGuard/OpenVPN)
+```
+(Skip if VPS instance) Rebuild nixos with:
+```bash
+sudo nixos-rebuild switch
+
+# Perform tailscale up & authenticate if its inaccessible via LAN (can copy the link to another client to authenticate)
+sudo tailscale up
+
+# Once complete, check IP using:
+ip a
+# Note the IP used either on LAN or tailscale IP
+```
+
+Perform the necessary steps on a preconfigured system (trusted or client device)
+```bash
+cd green (or your nix repository)
+nvim (or your favorite editor)
+```
 
 Perform the following commands on your new system
 ```bash
 nix-shell -p openssh --command "ssh-keygen -t ed25519 -C `Funny Comment Here`"
-nix-shell -p git
-git clone https://github.com/MeeSumee/Greenery
-mv Greenery green
+nix-shell -p git --command "git clone https://github.com/MeeSumee/Greenery"
+mv Greenery green # Done to keep my naming convention consistent
 nano green/hosts/default.nix
 
 # Add your desired hostname to hosts list.
@@ -336,10 +370,10 @@ You may also add the ssh key to the trusted device if the device is intended to 
 ```bash
 cd ~/green
 git config user.name "Your Remote Name"
-git config user.email "Your Remote Email"
+git config user.email "Your Remote Email" # Use noreply email github provides
 
-# Add the ssh key to your GitHub account and set
-git remote add greenery "your GitHub ssh access"
+# Add the ssh key to your GitHub account for signing & auth and set
+git remote add greenery "your GitHub ssh access (usually git@github.com, copy from repo code tab)"
 # Pull remote changes from trusted device
 git pull --set-upstream greenery master
 nixos-rebuild boot --flake ~/green#`insert hostname` -S
@@ -370,7 +404,7 @@ Login to Tailscale either in the GUI of the device (if applicable) or copy the l
 
 You may also use an auth key to automatically login the system without having to copy the link in a headless system.
 
-Once completed, the system is ready for additional modules, ssh, and tinkering if necessary. 
+Once completed, the system is ready for additional modules, ssh, and tinkering if necessary.
 
 # Starting from scratch
 
@@ -389,4 +423,3 @@ This also assumes you have a friend/family member with a laptop/desktop that you
 - Once completed, you may define a client and following the same procedure as adding a new machine.
 
 Alternatively you may also disregard all of the previous steps and actually start from scratch by redefining your NixOS config from the ground-up. This however costs more time compared to the above procedure.
-
