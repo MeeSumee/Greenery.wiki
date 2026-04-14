@@ -16,7 +16,7 @@ Greenery operates with clients without permanent locally-stored files. These fil
 
 Greenery assumes one device is trusted and it MUST be a server. The server assumes the name of "greenery" and must withstand several security protocols, preventing remote data breaches as well as physical tampering. This however, trades enhanced security with convenience. This decision was made by MeeSumee at the making of this repository and may be subject to change.
 
-Due to the server being trusted, backups are essential and follows a 3-2-1 policy of three copies stored on two different media, with one copy stored offsite. Currently the offsite backup is counter-intuitive and manual, requiring the use of a work laptop to back data into an external hard drive.
+Due to the server being trusted, backups are essential and follows a 3-2-1 policy of three copies stored on two different media, with one copy stored offsite. Currently the offsite backup is counter-intuitive and manual, requiring MeeSumee to connect a USB HDD to the server, manually backing up, and bringing it over to work
 
 # Disaster Scenario
 
