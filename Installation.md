@@ -296,14 +296,4 @@ sudo borg extract /mnt/repo::prarie-{whatever date} /run/media/sumee/emerald
 
 Once completed, the system is ready for additional modules, ssh, and tinkering if necessary.
 
-- The procedure for installing NixOS remains the same as adding a new system.
-- The first defined system must be a trusted device as the repository recommends one.
-- Follow the same procedures as the new system, however, make sure the hostname is defined as greenery.
-- Modify the hardware-configuration.nix of greenery to reflect the generated config under /etc/nixos/hardware-configuration.nix
-- It is recommended to disable certain modules and comment out firewall rules to make a cleaner configuration initially.
-- If willing to reuse the pre-existing secrets, restore the ssh key from the offsite backup. Otherwise, comment out the hashedPasswordFile in users.nix to ensure sumee's password doesn't get overwritten by an inaccessible encrypted file.
-- Disregard the remote git changes, instead rebuild the system and login to Tailscale. Redefine grants as needed. If configured with a new ssh key, redefine all secrets and rekey, remove comments for expressions that need secrets.
-- Restore backups that aren't defined by NixOS such as personal files.
-- Once completed, you may define a client and following the same procedure as adding a new machine.
-
 Alternatively you may also disregard all of the previous steps and actually start from scratch by redefining your NixOS config from the ground-up. This however costs more time compared to the above procedure.
