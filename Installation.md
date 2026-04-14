@@ -5,9 +5,6 @@ This guide is intended for MeeSumee himself rather than an external user. The pr
 # Addition of a new system
 Note that the setup of a new system is remotely deployed via SSH for simplicity. Refer to starting from scratch if you don't have any infrastructure built up. This guide provides details for both physical machines and VPS instances.
 
-Ensure the BIOS does not have secure boot enabled as NixOS doesn't sign keys (can be enabled later with Lanzaboote)
-Install [nixos](https://nixos.org/download/). (Headless is RECOMMENDED to save disk space and clean up unused config files)
-
 ## VPS Instance Setup
 Go through the interface of setting up a VPS and remember to add your public SSH key of your client/trusted device.
 
@@ -27,6 +24,10 @@ Follow the nixos-infect guide carefully and perform some trial and error till Ni
 Use [nixos-infect](https://github.com/elitak/nixos-infect) to install NixOS.
 
 ## SSH Setup for non-VPS systems
+Ensure the BIOS does not have secure boot enabled as NixOS doesn't sign keys (can be enabled later with Lanzaboote)
+
+Install [nixos](https://nixos.org/download/). (Headless is RECOMMENDED to save disk space and clean up unused config files)
+
 Perform the following commands on your new system with physical access
 ```bash
 cd /etc/nixos
