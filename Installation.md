@@ -159,22 +159,22 @@ And authenticate.
 ## Troubleshooting
 I can't say much here as this mostly is for the random quirks and roadblocks I've faced, if you don't find this helpful, you might need to research more online.
 
-- My VPS does not change generation and sticks with the old one
+### My VPS does not change generation and sticks with the old one
 This I faced when infecting debian on an Infomaniak VPS. This was due to the tool not correctly checking the partition table of /boot. What I had to do was migrate /efi to /boot/efi & change the folder structure to closely match my pre-existing systems. I also disabled systemd-boot for grub.
 
-- Rebuilding suddenly causes system to fail to boot
+### Rebuilding suddenly causes system to fail to boot
 This happens for very specific kernel versions (not sure what exactly causes it), I'd either go to the latest or roll back to a specific kernel version till you can debug whether its a BIOS compatibility issue or a kernel bug. This also happened for a laptop with an old BIOS version. Please update your BIOS regularly.
 
-- SSH authentication failed (permission denied)
+### SSH authentication failed (permission denied)
 This is a bitch of an error code to debug. It can be keyboard interactive or whatever. A lot of time I spent looking through stack-overflow or other forums that had people witness the same error. My first step would be to check if the IP got banned via Fail2Ban (especially after the rebuild). Sadly there are times where it magically fixes itself and can't exactly reproduce these errors again.
 
-- Dual GPU causes system to hang-up/freeze (especially during gaming)
+### Dual GPU causes system to hang-up/freeze (especially during gaming)
 This happened in quartz when I was playing Genshin Impact with AMDGPU & INTELGPU drivers installed. The suspected cause is Genshin is being offloaded to use the iGPU instead of the dGPU and causes an exception. Multiplexing with GPUs is something I'm unfamilar with and since the iGPU is garbage compared to my dGPU, I disabled the iGPU on my BIOS. Note that Genshin is not the only game affected by this, its an example that I can come up with since all the times my system froze, it was while playing Genshin.
 
-- NixOS boots into LightDM without configuring any display manager.
+### NixOS boots into LightDM without configuring any display manager.
 Disable xserver, enabling it sets xserver.displayManager to be LightDM which is the default xserver DM NixOS uses. If you do use a DM, set services.displayManager to something like SDDM/GDM/Greetd.
 
-- NixOS boots into emergency mode instead of booting normally.
+### NixOS boots into emergency mode instead of booting normally.
 This happens if a systemd module/configuration critical for booting fails (fileSystem mounts/kernel drivers). For instance when I converted my 12TB HDD to btrfs from ext4, I forgot to change the fileSystem."/path/to/HDD" to account for the new UUID & filesystem name. That time I was lucky to have an old generation that didn't have the 12TB HDD, but the worst case is reinstalling NixOS or if lucky, using the NixOS installer and rebuild with new changes.
 
 # Starting from scratch
